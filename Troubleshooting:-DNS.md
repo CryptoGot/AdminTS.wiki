@@ -74,3 +74,35 @@ Après avoir appliqué les modifications, je retourne dans la console du directe
 Le problème est maintenant corrigé, et le domaine woodytoys.lab est accessible.  
 ### Conclusion
 Le problème provenait de la configuration du fichier named.conf, où la directive listen-on était limitée à 127.0.0.1. En la changeant pour any et en redémarrant le service DNS, le serveur a commencé à écouter sur toutes les interfaces réseau, ce qui a permis de résoudre le problème.
+## Situation 3
+### Identification du problème
+Pour commencer, j'ai effectué un test de ping sur le client direction.  
+
+- Ping vers www.woodytoys.lab : Échec avec l'erreur Name or service not known.
+- Requête DNS inversée avec dig : Échec également (le SOA ne répond pas correctement).  
+Ces symptômes montrent que le client ne peut pas joindre le domaine woodytoys.lab, ni effectuer de requêtes DNS inversées. Cela indique un problème potentiel soit avec le SOA lui-même, soit avec la configuration des zones du résolveur.
+![vmware_4LIh8Logdf](https://github.com/user-attachments/assets/d62e7849-79cb-4e9e-b5f5-18d96b4cebc0)
+### Collecte des symptômes
+Outils utilisés
+- Ping : Vérification de la résolution des noms de domaine sur le client direction.
+- dig : Vérification des requêtes DNS inversées pour confirmer le problème avec le SOA.
+- Affichage de fichiers systèmes : Vérification des zones dans le fichier named.conf sur le résolveur.
+Test de résolution directe et inverse depuis le client direction  
+Vérification du fichier named.conf sur le résolveur :  
+En analysant ce fichier, j’ai remarqué que les zones nécessaires (woodytoys.lab et la zone inverse 0.168.192.in-addr.arpa) n’étaient pas créées. Cela empêche le résolveur de communiquer correctement avec le SOA.
+![vmware_3g1xECtuzF](https://github.com/user-attachments/assets/e90434bb-4d62-4e80-ba0c-26e9f9a1035d)
+### Description du problème
+Le problème venait de deux points majeurs  
+- Les zones nécessaires pour joindre le SOA (woodytoys.lab et 0.168.192.in-addr.arpa) n’étaient pas définies dans le fichier named.conf du résolveur.
+- Sans ces zones, le résolveur ne pouvait pas relayer correctement les requêtes DNS au SOA.
+### Proposition de solution
+- Modifier le fichier named.conf sur le résolveur pour ajouter les zone
+- Sauvegarder et redémarrer le service DNS 
+### Validation
+Une fois les modifications appliquées, j’ai refait les tests sur le client direction :  
+- Ping vers www.woodytoys.lab: Réussi.
+- Requête DNS inversée (dig) : Réussie.
+![2UEO5wbe4l](https://github.com/user-attachments/assets/fe593ce9-7523-4aea-9bcd-b791fd9a77bc)
+### Conclusion
+Le problème venait de l’absence de zones définies dans le fichier named.conf sur le résolveur. Cela empêchait toute communication avec le SOA. Après avoir ajouté les zones manquantes et redémarré le service DNS, la résolution directe et inversée fonctionne désormais correctement.
+
