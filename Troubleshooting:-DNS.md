@@ -1,6 +1,6 @@
 # Troubleshooting : DNS
 ## Prérequis
-Avant de commencer à analyser les différentes situations, il est nécessaire de démarrer les serveurs DNS et DHCP sur les machines concernées. Voici les commandes à exécuter :
+Avant de commencer à analyser les différentes situations, il est nécessaire de démarrer les serveurs DNS et DHCP sur les machines concernées. Voici les commandes à exécuter :  
 ### Démarrer le serveur DNS
 utiliser la commande **named -g** en console
 ###Démarrer le serveur DHCP
