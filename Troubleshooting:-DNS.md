@@ -9,8 +9,8 @@ Une fois les serveurs lancés, nous pouvons rechercher les problèmes et les ré
 ## Situation 1
 ### Ping
 Pour cette première situation, j'ai commencé par tester le système en utilisant des commandes ping dans la console du directeur.
-- Le ping vers [www.google.com](http://www.google.com/) ne fonctionne pas (erreur de résolution de nom).  
-- Le ping vers [www.woodytoys.lab](http://www.woodytoys.lab/) ne fonctionne pas non plus.  
+- Le ping vers www.google.com ne fonctionne pas (erreur de résolution de nom).  
+- Le ping vers www.woodytoys.lab ne fonctionne pas non plus.  
 - Cependant, le ping vers 1.1.1.1 fonctionne parfaitement.  
 Cela signifie que la connectivité réseau est bonne, mais qu'il y a un problème de résolution DNS, probablement côté résolveur.  
 ![vmware_d1xxGjRtKm](https://github.com/user-attachments/assets/fb7711c5-f76c-4102-868b-0efb87d60c2c)
@@ -27,8 +27,8 @@ Après avoir effectué cette modification, j’ai sauvegardé le fichier (Ctrl+O
 J’ai redémarré le service DNS (named -g)  
 ### Validation
 De retour sur la console du directeur, j’ai refait les tests ping :    
-- Ping vers [www.google.com](http://www.google.com/) : Réussi.    
-- Ping vers [www.woodytoys.lab](http://www.woodytoys.lab/) : Réussi.   
+- Ping vers www.google.com : Réussi.    
+- Ping vers www.woodytoys.lab : Réussi.   
 Le problème de résolution DNS est désormais corrigé, et tout fonctionne comme attendu.   
 ![vmware_B6l9s9bs7K](https://github.com/user-attachments/assets/36703f3d-11f1-45d6-bf07-6bd4376bbf34)
  
