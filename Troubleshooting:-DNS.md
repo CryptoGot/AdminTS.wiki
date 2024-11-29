@@ -3,7 +3,7 @@
 Avant de commencer à analyser les différentes situations, il est nécessaire de démarrer les serveurs DNS et DHCP sur les machines concernées. Voici les commandes à exécuter :  
 ### Démarrer le serveur DNS
 utiliser la commande **named -g** en console
-###Démarrer le serveur DHCP
+### Démarrer le serveur DHCP
 utiliser la commande **dhcpd -cf /etc/dhcp/dhcpd.conf** en console  
 Une fois les serveurs lancés, nous pouvons rechercher les problèmes et les résoudre pour chaque situation.
 ## Situation 1
