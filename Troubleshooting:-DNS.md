@@ -50,4 +50,11 @@ Comme on peut le voir dans les résultats, l’adresse 192.168.x.x n’apparaît
 Je me rends dans le fichier de configuration named.conf situé dans /etc/bind/
 En analysant le fichier, je remarque que la directive listen-on n’est pas configurée sur any. Je la modifie pour permettre au serveur d’écouter sur toutes les interfaces.  
 ![vmware_YZ9e3KKfeO](https://github.com/user-attachments/assets/a17e48f1-c9fe-4bd6-b744-1edd3388b7be)
-Une fois la modification effectuée, je sauvegarde le fichier (Ctrl+O, puis Ctrl+X) et relance le service DNS
+Une fois la modification effectuée, je sauvegarde le fichier (Ctrl+O, puis Ctrl+X) et relance le service DNS  
+### Validation
+Après avoir appliqué les modifications, je retourne dans la console du directeur pour vérifier si le problème est résolu. Je refais un ping vers www.woodytoys.lab  
+- Ping vers www.woodytoys.lab : Réussi, avec des réponses obtenues.  
+![PVa6wtg8Ha](https://github.com/user-attachments/assets/19965aa7-a9c3-442e-9520-1b686c1468de)
+Le problème est maintenant corrigé, et le domaine woodytoys.lab est accessible.  
+### Conclusion
+Le problème provenait de la configuration du fichier named.conf, où la directive listen-on était limitée à 127.0.0.1. En la changeant pour any et en redémarrant le service DNS, le serveur a commencé à écouter sur toutes les interfaces réseau, ce qui a permis de résoudre le problème.
