@@ -26,11 +26,28 @@ Elle a été remplacée par 192.168.0.0/24.
 Après avoir effectué cette modification, j’ai sauvegardé le fichier (Ctrl+O) et quitté l’éditeur (Ctrl+X).  
 J’ai redémarré le service DNS (named -g)  
 ### Validation
-De retour sur la console du directeur, j’ai refait les tests ping :  
-- Ping vers [www.google.com](http://www.google.com/) : Réussi.  
-- Ping vers [www.woodytoys.lab](http://www.woodytoys.lab/) : Réussi.  
-Le problème de résolution DNS est désormais corrigé, et tout fonctionne comme attendu. 
+De retour sur la console du directeur, j’ai refait les tests ping :    
+- Ping vers [www.google.com](http://www.google.com/) : Réussi.    
+- Ping vers [www.woodytoys.lab](http://www.woodytoys.lab/) : Réussi.   
+Le problème de résolution DNS est désormais corrigé, et tout fonctionne comme attendu.   
 ![vmware_B6l9s9bs7K](https://github.com/user-attachments/assets/36703f3d-11f1-45d6-bf07-6bd4376bbf34)
  
 ### Conclusion
-Ce problème provenait d’une mauvaise configuration dans le fichier named.conf, où une adresse IP incorrecte était définie dans la section allow-recursion. Après avoir corrigé cette adresse et redémarré le service DNS, la résolution des noms de domaine est redevenue fonctionnelle.
+Ce problème provenait d’une mauvaise configuration dans le fichier named.conf, où une adresse IP incorrecte était définie dans la section allow-recursion. Après avoir corrigé cette adresse et redémarré le service DNS, la résolution des noms de domaine est redevenue fonctionnelle.  
+## Situation 2
+### Ping
+Pour cette situation, j'ai commencé par tester le ping depuis la console du directeur.   
+
+- **Ping vers www.woodytoys.lab** : Échec avec l'erreur `Name or service not known`.  
+- **Ping vers 1.1.1.1** et **www.google.com** : Fonctionnels.  
+Cela indique un problème spécifique au domaine `woodytoys.lab`. Je décide donc d'investiguer côté serveur DNS (`SOA`).  
+![vmware_Zx9neigZ0x](https://github.com/user-attachments/assets/eab3e302-2b91-4832-b7a7-240a2c5df6e9)
+
+### Recherche du problème
+Je vérifie les ports écoutés par le service avec **netstat -nltpu**  
+![vmware_SblKLoDD2T](https://github.com/user-attachments/assets/4164a352-711f-41ea-8f73-87eb4b8227e7)
+Comme on peut le voir dans les résultats, l’adresse 192.168.x.x n’apparaît pas, ce qui confirme que le serveur DNS n’écoute pas sur l’adresse réseau appropriée.    
+Je me rends dans le fichier de configuration named.conf situé dans /etc/bind/
+En analysant le fichier, je remarque que la directive listen-on n’est pas configurée sur any. Je la modifie pour permettre au serveur d’écouter sur toutes les interfaces.  
+![vmware_YZ9e3KKfeO](https://github.com/user-attachments/assets/a17e48f1-c9fe-4bd6-b744-1edd3388b7be)
+Une fois la modification effectuée, je sauvegarde le fichier (Ctrl+O, puis Ctrl+X) et relance le service DNS
